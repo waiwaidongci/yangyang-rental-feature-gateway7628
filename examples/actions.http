@@ -28,3 +28,40 @@ Content-Type: application/json
   "behavior_window_hours": 48,
   "stale_hours": 12
 }
+
+###
+
+POST {{base}}/v1/actions/publish-district-group
+Content-Type: application/json
+
+{
+  "name": "yuan",
+  "revision": 1,
+  "districts": [
+    {"district": "yuan-north", "search_count": 30, "landmarks": ["north-gate", "river"]},
+    {"district": "yuan-south", "search_count": 20, "landmarks": ["south-gate", "river"]},
+    {"district": "yuan-old", "search_count": 5, "landmarks": ["temple"]}
+  ]
+}
+
+###
+
+POST {{base}}/v1/actions/start-disambiguation
+Content-Type: application/json
+
+{"session": "r157", "name": "yuan", "as_of": "2026-12-02T18:00:00Z"}
+
+###
+
+POST {{base}}/v1/actions/answer-disambiguation
+Content-Type: application/json
+
+{"session": "r157", "name": "yuan", "as_of": "2026-12-02T18:00:00Z",
+ "question": 1, "landmark": "north-gate", "nearby": false}
+
+###
+
+POST {{base}}/v1/actions/read-disambiguation
+Content-Type: application/json
+
+{"session": "r157", "name": "yuan"}

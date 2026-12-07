@@ -12,4 +12,9 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 不存在，409 表示状态冲突，422 表示业务参数非法，503 表示暂时不可用。
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
+
+同名片区消歧使用四个动作：`publish-district-group` 登记搜索次数与地标，`start-disambiguation`
+开启会话并返回第一问，`answer-disambiguation` 提交一个地标答案并回读余下片区，
+`read-disambiguation` 只看当前状态。答案按会话与搜索名保存，重试相同旧答案返回
+`replayed`，不同答案返回 `first-answer-won`。
 审计接口只返回动作、时间和输入摘要。

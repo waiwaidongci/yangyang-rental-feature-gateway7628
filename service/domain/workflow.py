@@ -1,12 +1,13 @@
 """Route actions for the rental search feature gateway."""
 
-from . import aggregation, context, events, gateway, registry
+from . import aggregation, context, districts, events, gateway, registry
 
 
 def configure(db):
     context.configure(db)
     events.configure(db)
     registry.configure(db)
+    districts.configure(db)
 
 
 ACTIONS = {
@@ -32,4 +33,8 @@ ACTIONS = {
     "batch-vectors": gateway.batch,
     "verify-vector": gateway.verify,
     "vector-readiness": gateway.readiness,
+    "publish-district-group": districts.publish,
+    "start-disambiguation": districts.start,
+    "answer-disambiguation": districts.answer,
+    "read-disambiguation": districts.read,
 }

@@ -1,0 +1,110 @@
+[
+  {
+    "action": "publish-district-group",
+    "data": {
+      "name": "yuan",
+      "revision": 1,
+      "districts": [
+        {"district": "yuan-north", "search_count": 30, "landmarks": ["north-gate", "river"]},
+        {"district": "yuan-south", "search_count": 20, "landmarks": ["south-gate", "river"]},
+        {"district": "yuan-old", "search_count": 5, "landmarks": ["temple"]}
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "distinguishable": true,
+      "plan": ["north-gate", "river"]
+    }
+  },
+  {
+    "action": "start-disambiguation",
+    "data": {
+      "session": "r157",
+      "name": "yuan",
+      "as_of": "2026-12-02T18:00:00Z"
+    },
+    "expect": {
+      "question": {"number": 1, "landmark": "north-gate"},
+      "questions_answered": 0,
+      "resolved": null
+    }
+  },
+  {
+    "action": "answer-disambiguation",
+    "data": {
+      "session": "r157",
+      "name": "yuan",
+      "as_of": "2026-12-02T18:00:00Z",
+      "question": 1,
+      "landmark": "north-gate",
+      "nearby": false
+    },
+    "expect": {
+      "accepted": true,
+      "question": {"number": 2, "landmark": "river"},
+      "districts": [
+        {"district": "yuan-south", "search_count": 20, "landmarks": ["river", "south-gate"]},
+        {"district": "yuan-old", "search_count": 5, "landmarks": ["temple"]}
+      ]
+    }
+  },
+  {
+    "action": "answer-disambiguation",
+    "data": {
+      "session": "r157",
+      "name": "yuan",
+      "as_of": "2026-12-02T18:00:00Z",
+      "question": 2,
+      "landmark": "river",
+      "nearby": true
+    },
+    "expect": {
+      "accepted": true,
+      "questions_answered": 2,
+      "resolved": {
+        "district": "yuan-south",
+        "source": "single",
+        "sort_district": "yuan-south",
+        "same_district_share": 0.0,
+        "interaction_events": 0,
+        "matched_events": 0
+      },
+      "question": null
+    }
+  },
+  {
+    "action": "answer-disambiguation",
+    "data": {
+      "session": "r157",
+      "name": "yuan",
+      "as_of": "2026-12-02T18:00:00Z",
+      "question": 1,
+      "landmark": "north-gate",
+      "nearby": false
+    },
+    "expect": {
+      "accepted": false,
+      "replayed": true,
+      "reason": "already-answered",
+      "questions_answered": 2
+    }
+  },
+  {
+    "action": "read-disambiguation",
+    "data": {
+      "session": "r157",
+      "name": "yuan"
+    },
+    "expect": {
+      "resolved": {
+        "district": "yuan-south",
+        "source": "single",
+        "sort_district": "yuan-south",
+        "same_district_share": 0.0,
+        "interaction_events": 0,
+        "matched_events": 0
+      },
+      "questions_answered": 2
+    }
+  }
+]

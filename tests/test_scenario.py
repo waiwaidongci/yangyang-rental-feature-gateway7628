@@ -23,6 +23,12 @@ class OperatorScenario(unittest.TestCase):
         self.assertTrue(app.recent_actions())
         self.assertTrue(all(step.action in ACTIONS for step in steps))
 
+    def test_district_fixture_replays_shared_name_disambiguation(self):
+        app = Application(self.path, configure, ACTIONS)
+        steps = load_steps("fixtures/districts.json")
+        self.assertEqual(play(app, steps)["passed"], len(steps))
+        self.assertIn("answer-disambiguation", ACTIONS)
+
     def test_cli_returns_json_even_for_action_errors(self):
         first_step = load_steps("fixtures/demo.json")[0]
         completed = subprocess.run(
